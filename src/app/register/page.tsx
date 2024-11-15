@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { z } from 'zod'
+import { set, z } from 'zod'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -65,7 +65,22 @@ export default function RegisterPage() {
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
-        console.log(formData);
+        e.preventDefault();
+        setServerError('');
+
+        if (!validateForm()) {
+            return;
+        }
+
+        setIsLoading(true);
+
+        const response = formData;
+
+        if(response) {
+            router.push('/dashboard');
+        }
+
+        setIsLoading(false);
     };
 
     return (
