@@ -15,21 +15,7 @@ export default function LoginPage() {
     const router = useRouter()
 
     const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setError('')
-
-        const response = await fetch('/api/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password }),
-        })
-
-        if (response.ok) {
-            router.push('/dashboard')
-        } else {
-            const data = await response.json()
-            setError(data.error || 'An error occurred during login')
-        }
+        console.log(email, password);
     }
 
     return (

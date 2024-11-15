@@ -65,51 +65,7 @@ export default function RegisterPage() {
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setServerError('');
-
-        if (!validateForm()) {
-            return;
-        }
-
-        setIsLoading(true);
-
-        try {
-            const response = await fetch('/api/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: formData.name,
-                    email: formData.email,
-                    password: formData.password,
-                }),
-            });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                router.push('/login?registered=true');
-            } else {
-                if (response.status === 409) {
-                    setErrors(prev => ({ ...prev, email: 'Email already in use' }));
-                } else if (data.details) {
-                    const newErrors: Record<string, string> = {};
-                    data.details.forEach((detail: any) => {
-                        if (detail.path?.[0]) {
-                            newErrors[detail.path[0]] = detail.message;
-                        }
-                    });
-                    setErrors(newErrors);
-                } else {
-                    setServerError(data.error || 'An error occurred during registration');
-                }
-            }
-        } catch (error) {
-            console.log(error);
-            setServerError('Failed to connect to the server. Please try again.');
-        } finally {
-            setIsLoading(false);
-        }
+        console.log(formData);
     };
 
     return (
