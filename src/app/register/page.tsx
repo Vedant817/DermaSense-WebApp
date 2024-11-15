@@ -74,10 +74,22 @@ export default function RegisterPage() {
 
         setIsLoading(true);
 
-        const response = formData;
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
 
-        if(response) {
-            router.push('/dashboard');
+            if (response.ok) {
+                router.replace('/dashboard');
+            } else {
+                const data = await response.json();
+                setServerError(data.error || 'Registration failed');
+            }
+        } catch (error) {
+            console.log(error);
+            setServerError('An error occurred during registration');
         }
 
         setIsLoading(false);
@@ -165,8 +177,8 @@ export default function RegisterPage() {
                                 <AlertDescription>{serverError}</AlertDescription>
                             </Alert>
                         )}
-                        <Button 
-                            type="submit" 
+                        <Button
+                            type="submit"
                             className="w-full"
                             disabled={isLoading}
                         >
