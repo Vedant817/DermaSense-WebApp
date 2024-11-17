@@ -18,7 +18,6 @@ export async function POST(req: NextRequest) {
         const db = client.db("dermasense")
         const usersCollection = db.collection("users")
 
-        // Find user
         const user = await usersCollection.findOne({ email })
 
         if (!user) {
@@ -28,7 +27,6 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        // Verify password
         const isValidPassword = await bcrypt.compare(password, user.password)
         if (!isValidPassword) {
             return NextResponse.json(
@@ -37,25 +35,31 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        // Generate token
         const token = await generateToken({
             _id: user._id.toString(),
             email: user.email,
             name: user.name,
         })
 
-        // Set cookie
         const response = NextResponse.json(
-            { message: 'Login successful' },
-            { status: 200 }
+            {
+                message: 'Login successful',
+                user: {
+                    email: user.email,
+                    name: user.name
+                },
+                token: token,
+                status: 200
+            }
         )
 
         response.cookies.set('auth-token', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
-            maxAge: 86400 // 24 hours
-        })
+            maxAge: 86400, //? 24 hours
+            path: '/',
+        });
 
         return response
 

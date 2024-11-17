@@ -15,18 +15,30 @@ export default function LoginPage() {
     const router = useRouter()
 
     const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setError('')
+        e.preventDefault();
+        setError('');
 
-        const response = {email, password}
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+                credentials: 'include'
+            });
 
-        if (response) {
-            router.push('/dashboard')
-        } else {
-            // const data = await response.json()
-            // setError(data.error || 'An error occurred during login')
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem('auth-token', data.token);
+                router.replace('/dashboard');
+            } else {
+                const data = await response.json();
+                setError(data.error || 'Login failed');
+            }
+        } catch (error) {
+            console.log(error);
+            setError('An error occurred during login');
         }
-    }
+    };
 
     return (
         <div className="flex flex-col min-h-screen">
