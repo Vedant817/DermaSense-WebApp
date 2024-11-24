@@ -1,19 +1,38 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import Cookies from 'js-cookie'
 
-export function useRequireAuth() {
+interface User {
+    id: string;
+    name: string;
+    email: string;
+}
+
+export function useAuth() {
+    const [user, setUser] = useState<User | null>(null)
+    const [loading, setLoading] = useState(true)
     const router = useRouter()
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            // Use `js-cookie` to safely access cookies
-            const token = Cookies.get('auth-token')
-
-            // If the token is not found, redirect to login
-            if (!token) {   
-                router.push('/login')
+        async function loadUserFromSession() {
+            try {
+                const response = await fetch('/api/auth/me')
+                if (response.ok) {
+                    const userData = await response.json()
+                    setUser(userData)
+                } else {
+                    setUser(null)
+                    router.push('/login')
+                }
+            } catch (error) {
+                console.error('Error loading user:', error)
+                setUser(null)
+            } finally {
+                setLoading(false)
             }
         }
+
+        loadUserFromSession()
     }, [router])
+
+    return { user, loading }
 }
