@@ -27,9 +27,10 @@ export default function LoginPage() {
             });
 
             if (response.ok) {
-                const data = await response.json();
-                localStorage.setItem('auth-token', data.token);
-                router.replace('/dashboard');
+                const token = response.headers.get('Set-cookie')
+                if (token) {
+                    router.replace('/dashboard');
+                }
             } else {
                 const data = await response.json();
                 setError(data.error || 'Login failed');
