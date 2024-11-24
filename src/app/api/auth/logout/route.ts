@@ -8,6 +8,7 @@ export async function POST(request: NextRequest) {
     )
 
     response.cookies.delete('auth-token')
+    localStorage.removeItem('auth-token')
 
     return response
 }
