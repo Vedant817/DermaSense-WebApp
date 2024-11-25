@@ -58,19 +58,18 @@ export default function DashboardPage() {
         formData.append('image', selectedImage)
 
         try {
-            // const res = await fetch('/api/analyze-image', {
-            //     method: 'POST',
-            //     body: formData,
-            //     credentials: 'include'
-            // })
+            const res = await fetch('/api/analyze-image', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            })
 
-            // if (!res.ok) {
-            //     throw new Error('Failed to analyze image')
-            // }
+            if (!res.ok) {
+                throw new Error('Failed to analyze image')
+            }
 
-            // const data = await res.json()
-            // setResponse(data.result.prediction)
-            setResponse('Disease detected')
+            const data = await res.json()
+            setResponse(data.result.prediction)
         } catch (error) {
             console.error('Error uploading image:', error)
             setResponse('Error processing image. Please try again.')
