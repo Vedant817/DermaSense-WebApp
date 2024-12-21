@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { Button } from '../../components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Shield, Send } from 'lucide-react'
 import { useUser } from '@/hooks/useUser'
