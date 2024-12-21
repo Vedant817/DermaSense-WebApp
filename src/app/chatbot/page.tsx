@@ -1,9 +1,9 @@
 'use client'
 import Link from 'next/link'
 import { Button } from '../../components/ui/button'
-import { Input } from '@/components/ui/input'
+import { Input } from '../../components/ui/input'
 import { Shield, Send } from 'lucide-react'
-import { useUser } from '@/hooks/useUser'
+import { useUser } from '../../hooks/useUser'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import ReactMarkdown from "react-markdown";
