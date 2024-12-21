@@ -1,10 +1,10 @@
 'use client'
-import { useUser } from '@/hooks/useUser'
+import { useUser } from '../../hooks/useUser'
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from "../../components/ui/button"
+import { Input } from "../../components/ui/input"
 import { Shield } from 'lucide-react'
 import { History } from './history'
 import { useRouter } from 'next/navigation'
