@@ -80,7 +80,7 @@ export default function DashboardPage() {
 
     const handleSaveHistory = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!selectedImage || !response || !historyName) return;
+        if (!selectedImage || !response || !historyName || !user) return;
 
         setIsSavingHistory(true);
 
@@ -109,6 +109,7 @@ export default function DashboardPage() {
                 },
                 credentials: 'include',
                 body: JSON.stringify({
+                    userId: user._id,
                     name: historyName,
                     imageUrl: imageUrl,
                     response: response

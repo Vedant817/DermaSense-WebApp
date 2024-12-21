@@ -4,6 +4,7 @@ import clientPromise from '@/lib/mongodb'
 import { ObjectId } from 'mongodb'
 
 const historySchema = z.object({
+    userId: z.string(),
     name: z.string().min(2),
     response: z.string(),
     imageUrl: z.string().url(),
@@ -12,7 +13,7 @@ const historySchema = z.object({
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json()
-        const { name, response, imageUrl } = historySchema.parse(body)
+        const { userId, name, response, imageUrl } = historySchema.parse(body)
 
         const client = await clientPromise
         const db = client.db("dermasense")
@@ -20,6 +21,7 @@ export async function POST(req: NextRequest) {
 
         // Create history entry
         const result = await historyCollection.insertOne({
+            userId: new ObjectId(userId),
             name,
             response,
             imageUrl,
