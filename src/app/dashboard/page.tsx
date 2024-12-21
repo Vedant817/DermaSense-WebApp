@@ -120,6 +120,9 @@ export default function DashboardPage() {
                 throw new Error('Failed to save history');
             }
 
+            // const newHistoryItem = await historyRes.json()
+            // addNewHistoryItem(newHistoryItem)
+
             // Clear the form and show success
             setHistoryName('');
             setSelectedImage(null);

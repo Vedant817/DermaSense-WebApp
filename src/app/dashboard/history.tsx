@@ -1,8 +1,8 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, forwardRef, use } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import Image from 'next/image'
 import { useToast } from "@/hooks/use-toast"
+import { useUser } from '@/hooks/useUser'
 
 interface HistoryItem {
     _id: string
@@ -19,16 +19,18 @@ interface HistoryProps {
 
 export function History() {
     const [history, setHistory] = useState<HistoryItem[]>([])
-    const [newItemName, setNewItemName] = useState('')
+    const { user } = useUser()
     const { toast } = useToast()
 
     useEffect(() => {
-        fetchHistory()
-    }, [])
+        if(user){
+            fetchHistory(user._id)
+        }
+    }, [user])
 
-    const fetchHistory = async () => {
+    const fetchHistory = async (userId: string) => {
         try {
-            const res = await fetch('/api/history')
+            const res = await fetch(`/api/history?userId=${userId}`)
             if (!res.ok) {
                 throw new Error('Failed to fetch history')
             }
@@ -43,6 +45,11 @@ export function History() {
             })
         }
     }
+
+    const addNewHistoryItem = useCallback((newItem: HistoryItem) => {
+        setHistory((prevHistory) => [newItem, ...prevHistory]) // Add the new item at the top
+    }, [])
+
 
     return (
         <div className="border p-4 rounded-lg">

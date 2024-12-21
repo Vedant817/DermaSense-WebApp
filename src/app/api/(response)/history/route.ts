@@ -54,8 +54,16 @@ export async function GET(req: NextRequest) {
         const db = client.db("dermasense")
         const historyCollection = db.collection("history")
 
+        const userId = req.nextUrl.searchParams.get('userId')
+        if (!userId) {
+            return NextResponse.json(
+                { error: 'User ID is required' },
+                { status: 400 }
+            )
+        }
+
         const history = await historyCollection
-            .find({})
+            .find({ userId: new ObjectId(userId) })
             .sort({ createdAt: -1 })
             .toArray()
 
