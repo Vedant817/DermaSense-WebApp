@@ -99,7 +99,7 @@ export default function DashboardPage() {
             }
 
             const uploadData = await uploadRes.json();
-            const imageUrl = uploadData.imgUrl;
+            setImageUrl(uploadData.imgUrl);
 
             // Now save the history entry with the image URL
             const historyRes = await fetch('/api/history', {

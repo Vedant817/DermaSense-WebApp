@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../components/ui/accordion"
 import { useToast } from '../../hooks/use-toast'
 import { useUser } from '../../hooks/useUser'
@@ -18,7 +18,7 @@ export function History() {
     const { toast } = useToast()
 
     useEffect(() => {
-        if(user){
+        if (user) {
             fetchHistory(user._id)
         }
     }, [user])
@@ -49,7 +49,7 @@ export function History() {
     return (
         <div className="border p-4 rounded-lg">
             <h2 className="text-xl font-semibold mb-2">History</h2>
-            
+
             <Accordion type="single" collapsible className="w-full">
                 {history.map((item) => (
                     <AccordionItem key={item._id} value={item._id}>

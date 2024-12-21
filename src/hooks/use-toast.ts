@@ -33,6 +33,7 @@ function genId() {
 }
 
 type ActionType = typeof actionTypes
+console.log(actionTypes)
 
 type Action =
   | {
