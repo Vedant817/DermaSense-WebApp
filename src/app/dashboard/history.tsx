@@ -1,7 +1,7 @@
 'use client'
-import { useState, useEffect, useCallback, forwardRef, use } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { useToast } from "@/hooks/use-toast"
+import { useToast } from '@/hooks/use-toast'
 import { useUser } from '@/hooks/useUser'
 
 interface HistoryItem {
