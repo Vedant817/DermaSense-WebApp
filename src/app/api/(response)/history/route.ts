@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import clientPromise from '@/lib/mongodb'
+import clientPromise from '../../../../lib/mongodb'
 import { ObjectId } from 'mongodb'
 
 const historySchema = z.object({
