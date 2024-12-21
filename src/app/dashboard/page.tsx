@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Shield, Upload } from 'lucide-react'
+import { Shield } from 'lucide-react'
 import { History } from './history'
 import { useRouter } from 'next/navigation'
 

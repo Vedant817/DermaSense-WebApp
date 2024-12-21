@@ -12,11 +12,6 @@ interface HistoryItem {
     createdAt: string
 }
 
-interface HistoryProps {
-    latestResponse: string | null
-    latestImageUrl: string | null
-}
-
 export function History() {
     const [history, setHistory] = useState<HistoryItem[]>([])
     const { user } = useUser()
@@ -46,9 +41,9 @@ export function History() {
         }
     }
 
-    const addNewHistoryItem = useCallback((newItem: HistoryItem) => {
-        setHistory((prevHistory) => [newItem, ...prevHistory]) // Add the new item at the top
-    }, [])
+    // const addNewHistoryItem = useCallback((newItem: HistoryItem) => {
+    //     setHistory((prevHistory) => [newItem, ...prevHistory]) // Add the new item at the top
+    // }, [])
 
 
     return (
