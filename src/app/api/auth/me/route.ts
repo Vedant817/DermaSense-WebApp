@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import clientPromise from '@/lib/mongodb'
-import { verifyToken } from '@/lib/auth'
+import clientPromise from '../../../../lib/mongodb'
+import { verifyToken } from '../../../../lib/auth'
 import { ObjectId } from 'mongodb'
 
 export async function GET(req: NextRequest) {

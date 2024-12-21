@@ -1,4 +1,4 @@
-import { cloudinary } from "@/lib/cloudinary";
+import { cloudinary } from "../../../../lib/cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { UploadApiResponse, UploadApiErrorResponse } from "cloudinary";
 

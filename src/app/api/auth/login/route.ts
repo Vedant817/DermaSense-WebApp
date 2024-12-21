@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import clientPromise from '@/lib/mongodb'
-import { generateToken } from '@/lib/auth'
+import clientPromise from '../../../../lib/mongodb'
+import { generateToken } from '../../../../lib/auth'
 
 const loginSchema = z.object({
     email: z.string().email(),
