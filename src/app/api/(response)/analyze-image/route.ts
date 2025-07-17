@@ -9,16 +9,13 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        // Create a new FormData to send the image
         const apiFormData = new FormData();
         apiFormData.append('file', image);
 
-        // Send the image directly to your API
-        const analysisResponse = await fetch(process.env.NGROK_LINK || '', {
+        const analysisResponse = await fetch(`${process.env.BACKEND_URL}/predict` || '', {
             method: 'POST',
-            body: apiFormData, // Send the FormData containing the image
+            body: apiFormData,
         });
-
         const analysisResult = await analysisResponse.json();
 
         return NextResponse.json({

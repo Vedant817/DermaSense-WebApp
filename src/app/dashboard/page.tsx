@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client'
 import { useUser } from '../../hooks/useUser'
 import { useState } from 'react'
@@ -5,21 +6,21 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from "../../components/ui/button"
 import { Input } from "../../components/ui/input"
-import { Shield } from 'lucide-react'
-import { History } from './history'
+import { Shield, XCircle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useToast } from '@/hooks/use-toast'
 
 export default function DashboardPage() {
     const { user, loading } = useUser()
     const [selectedImage, setSelectedImage] = useState<File | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(null)
     const [response, setResponse] = useState<string | null>(null)
-    const [imageUrl, setImageUrl] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(false)
     const [isLoggingOut, setIsLoggingOut] = useState(false)
-    const [historyName, setHistoryName] = useState<string>('')
-    const [isSavingHistory, setIsSavingHistory] = useState(false)
+    const [predictionForChat, setPredictionForChat] = useState<string | null>(null)
     const router = useRouter()
+    const { toast } = useToast()
 
     const handleLogout = async () => {
         try {
@@ -31,11 +32,25 @@ export default function DashboardPage() {
 
             if (response.ok) {
                 router.push('/login')
+                toast({
+                    title: "Logged out successfully",
+                    description: "You have been logged out.",
+                })
             } else {
                 console.error('Logout failed')
+                toast({
+                    title: "Logout failed",
+                    description: "There was an error logging you out.",
+                    variant: "destructive",
+                })
             }
         } catch (error) {
             console.error('Logout error:', error)
+            toast({
+                title: "Logout error",
+                description: "An unexpected error occurred during logout.",
+                variant: "destructive",
+            })
         } finally {
             setIsLoggingOut(false)
         }
@@ -46,12 +61,31 @@ export default function DashboardPage() {
         if (file) {
             setSelectedImage(file)
             setPreviewUrl(URL.createObjectURL(file))
+            setResponse(null)
+        }
+    }
+
+    const handleClearImage = () => {
+        setSelectedImage(null)
+        setPreviewUrl(null)
+        setResponse(null)
+        setPredictionForChat(null)
+        const fileInput = document.getElementById('image-upload') as HTMLInputElement
+        if (fileInput) {
+            fileInput.value = ''
         }
     }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        if (!selectedImage) return
+        if (!selectedImage) {
+            toast({
+                title: "No image selected",
+                description: "Please select an image to analyze.",
+                variant: "destructive",
+            })
+            return
+        }
 
         setIsLoading(true)
         const formData = new FormData()
@@ -69,77 +103,26 @@ export default function DashboardPage() {
             }
 
             const data = await res.json()
-            setResponse(data.result.prediction)
+            const prediction = data.result.prediction
+            setResponse(prediction)
+            setPredictionForChat(prediction)
+            toast({
+                title: "Analysis successful",
+                description: "Image analysis completed.",
+            })
         } catch (error) {
             console.error('Error uploading image:', error)
             setResponse('Error processing image. Please try again.')
+            setPredictionForChat(null)
+            toast({
+                title: "Analysis failed",
+                description: "There was an error processing your image.",
+                variant: "destructive",
+            })
         } finally {
             setIsLoading(false)
         }
     }
-
-    const handleSaveHistory = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        if (!selectedImage || !response || !historyName || !user) return;
-
-        setIsSavingHistory(true);
-
-        try {
-            // First upload the image to Cloudinary
-            const imageFormData = new FormData();
-            imageFormData.append('file', selectedImage);
-
-            const uploadRes = await fetch('/api/image', {
-                method: 'POST',
-                body: imageFormData,
-            });
-
-            if (!uploadRes.ok) {
-                throw new Error('Failed to upload image');
-            }
-
-            const uploadData = await uploadRes.json();
-            setImageUrl(uploadData.imgUrl);
-
-            // Now save the history entry with the image URL
-            const historyRes = await fetch('/api/history', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include',
-                body: JSON.stringify({
-                    userId: user._id,
-                    name: historyName,
-                    imageUrl: imageUrl,
-                    response: response
-                }),
-            });
-
-            if (!historyRes.ok) {
-                throw new Error('Failed to save history');
-            }
-
-            // const newHistoryItem = await historyRes.json()
-            // addNewHistoryItem(newHistoryItem)
-
-            // Clear the form and show success
-            setHistoryName('');
-            setSelectedImage(null);
-            setPreviewUrl(null);
-            setResponse(null);
-            setImageUrl(null);
-
-            // Optionally refresh the history component
-            // If you have a refresh function in the History component, call it here
-
-        } catch (error) {
-            console.error('Error saving history:', error);
-            // You might want to show an error message to the user here
-        } finally {
-            setIsSavingHistory(false);
-        }
-    };
 
     if (loading) {
         return (
@@ -151,7 +134,6 @@ export default function DashboardPage() {
         )
     }
 
-    // Redirect if not authenticated
     if (!user) {
         router.push('/login')
         return null
@@ -180,62 +162,59 @@ export default function DashboardPage() {
                     </Button>
                 </nav>
             </header>
-            <main className="flex-1 py-12 px-4">
-                <div className="container mx-auto">
-                    <h1 className="text-3xl font-bold mb-6">
-                        Welcome to Your Dashboard, {user.name}
-                    </h1>
-                    <p className="mb-4">Here you can manage your skin scans and view your history.</p>
+            <main className="flex-1 py-12 px-4 bg-gray-50 flex items-center justify-center">
+                <div className="max-w-4xl w-full mx-auto shadow-lg rounded-lg overflow-hidden bg-white p-8">
+                    <div className="space-y-2 text-center mb-8">
+                        <h1 className="text-3xl font-bold">
+                            Welcome to Your Dashboard, {user.name}
+                        </h1>
+                        <p className="text-gray-500">Here you can manage your skin scans and view your history.</p>
+                    </div>
                     <div className="grid gap-6 mt-6">
-                        <div className="border p-4 rounded-lg">
-                            <h2 className="text-xl font-semibold mb-2">Upload New Scan</h2>
-                            <form onSubmit={handleSubmit} className="space-y-4">
-                                <Input type="file" accept="image/*" onChange={handleImageChange} />
-                                {previewUrl && (
-                                    <div className="mt-4">
-                                        <Image src={previewUrl} alt="Preview" width={200} height={200} className="rounded-lg" />
-                                    </div>
-                                )}
-                                <Button type="submit" disabled={!selectedImage || isLoading}>
-                                    {isLoading ? 'Processing...' : 'Analyze Image'}
-                                </Button>
-                            </form>
-                        </div>
-                        {response && (
-                            <>
-                                <div className="border p-4 rounded-lg">
-                                    <h2 className="text-xl font-semibold mb-2">Analysis Result</h2>
-                                    <p>{response}</p>
-                                </div>
-
-                                <div className="border p-4 rounded-lg">
-                                    <h2 className="text-xl font-semibold mb-2">Save to History</h2>
-                                    <form onSubmit={handleSaveHistory} className="space-y-4">
-                                        <div>
-                                            <label htmlFor="historyName" className="block text-sm font-medium text-gray-700">
-                                                Name this result
-                                            </label>
-                                            <Input
-                                                id="historyName"
-                                                type="text"
-                                                value={historyName}
-                                                onChange={(e) => setHistoryName(e.target.value)}
-                                                placeholder="Enter a name for this scan"
-                                                required
-                                                className="mt-1"
-                                            />
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Upload New Scan</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <form onSubmit={handleSubmit} className="space-y-4">
+                                    <Input id="image-upload" type="file" accept="image/*" onChange={handleImageChange} />
+                                    {previewUrl && (
+                                        <div className="mt-4 relative w-fit">
+                                            <Image src={previewUrl} alt="Preview" width={200} height={200} className="rounded-lg border" />
+                                            <Button
+                                                type="button"
+                                                variant="destructive"
+                                                size="icon"
+                                                className="absolute -top-2 -right-2 rounded-full h-6 w-6"
+                                                onClick={handleClearImage}
+                                            >
+                                                <XCircle className="h-4 w-4" />
+                                            </Button>
                                         </div>
-                                        <Button
-                                            type="submit"
-                                            disabled={!historyName || isSavingHistory}
-                                        >
-                                            {isSavingHistory ? 'Saving...' : 'Save to History'}
-                                        </Button>
-                                    </form>
-                                </div>
-                            </>
+                                    )}
+                                    <Button type="submit" disabled={!selectedImage || isLoading}>
+                                        {isLoading ? 'Processing...' : 'Analyze Image'}
+                                    </Button>
+                                </form>
+                            </CardContent>
+                        </Card>
+                        {response && (
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Analysis Result</CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex flex-col gap-4">
+                                    <p>{response}</p>
+                                    {predictionForChat && (
+                                        <Link href={{ pathname: '/chatbot', query: { prediction: predictionForChat } }}>
+                                            <Button className="w-full bg-blue-500 hover:bg-blue-600">
+                                                Learn More & Chat
+                                            </Button>
+                                        </Link>
+                                    )}
+                                </CardContent>
+                            </Card>
                         )}
-                        <History  />
                     </div>
                 </div>
             </main>
