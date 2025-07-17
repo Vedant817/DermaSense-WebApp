@@ -1,73 +1,55 @@
+
 import Link from "next/link"
 import { Shield } from 'lucide-react'
+import Header from "@/components/landing/Header"
+import Footer from "@/components/landing/Footer"
 
 export default function PrivacyPolicy() {
     return (
-        <div className="flex flex-col min-h-screen">
-            <header className="px-4 lg:px-6 h-14 flex items-center">
-                <Link className="flex items-center justify-center" href="/">
-                    <Shield className="h-6 w-6" />
-                    <span className="ml-2 text-lg font-bold">DermaSense</span>
-                </Link>
-                <nav className="ml-auto flex gap-4 sm:gap-6">
-                    <Link className="text-sm font-medium hover:underline underline-offset-4" href="/">
-                        Home
-                    </Link>
-                    <Link className="text-sm font-medium hover:underline underline-offset-4" href="/terms">
-                        Terms of Service
-                    </Link>
-                </nav>
-            </header>
-            <main className="flex-1 py-12 px-4 md:px-6">
-                <div className="max-w-3xl mx-auto">
-                    <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
-                    <div className="space-y-4">
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">1. Information We Collect</h2>
-                            <p>We collect information you provide, including images uploaded for analysis and chat interactions.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">2. How We Use Your Information</h2>
-                            <p>We use your information to provide and improve our skin disease prediction service and chatbot functionality.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">3. Data Storage and Security</h2>
-                            <p>We implement security measures to protect your personal information and uploaded images.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">4. Sharing of Information</h2>
-                            <p>We do not sell your personal information. We may share anonymized data for research purposes.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">5. Your Rights and Choices</h2>
-                            <p>You have the right to access, correct, or delete your personal information.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">6. Cookies and Tracking Technologies</h2>
-                            <p>We use cookies and similar technologies to enhance your experience and collect usage data.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">7. Changes to This Policy</h2>
-                            <p>We may update this policy and will notify you of any significant changes.</p>
-                        </section>
-                        <section>
-                            <h2 className="text-xl font-semibold mb-2">8. Contact Us</h2>
-                            <p>If you have any questions about this Privacy Policy, please contact us at vedantmahajan271@gmail.com.</p>
-                        </section>
+        <div className="bg-gray-50">
+            <Header />
+            <main className="py-20">
+                <div className="container mx-auto px-6">
+                    <div className="max-w-4xl mx-auto bg-white p-12 shadow-lg rounded-lg">
+                        <h1 className="text-4xl font-bold text-center mb-8">Privacy Policy</h1>
+                        <div className="space-y-6 text-lg text-gray-700">
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">1. Information We Collect</h2>
+                                <p>We collect information you provide directly to us, such as when you create an account, upload images for analysis, or communicate with our chatbot. This may include personal information like your name and email address, as well as the images and chat logs themselves.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">2. How We Use Your Information</h2>
+                                <p>Your information is used to provide, maintain, and improve our services. This includes using your uploaded images to provide skin condition predictions and using chat logs to enhance our chatbot's performance. We are committed to using your data responsibly and ethically.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">3. Data Storage and Security</h2>
+                                <p>We implement robust security measures to protect your personal information and uploaded images from unauthorized access, use, or disclosure. Your data is stored on secure servers, and we use encryption to protect it both in transit and at rest.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">4. Sharing of Information</h2>
+                                <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties. We may share anonymized, aggregated data for research purposes to advance the field of dermatology, but this data will not be traceable to any individual user.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">5. Your Rights and Choices</h2>
+                                <p>You have the right to access, correct, or delete your personal information at any time. You can manage your account information through your dashboard or by contacting us directly.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">6. Cookies and Tracking Technologies</h2>
+                                <p>We use cookies and similar tracking technologies to enhance your experience on our site, such as by remembering your login status. You can control the use of cookies at the individual browser level.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">7. Changes to This Policy</h2>
+                                <p>We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website and updating the effective date.</p>
+                            </section>
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">8. Contact Us</h2>
+                                <p>If you have any questions about this Privacy Policy, please do not hesitate to contact us at <a href="mailto:vedantmahajan271@gmail.com" className="text-blue-500 hover:underline">vedantmahajan271@gmail.com</a>.</p>
+                            </section>
+                        </div>
                     </div>
                 </div>
             </main>
-            <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-                <p className="text-xs text-gray-500 dark:text-gray-400">© 2024 DermaSense. All rights reserved.</p>
-                <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-                    <Link className="text-xs hover:underline underline-offset-4" href="/terms">
-                        Terms of Service
-                    </Link>
-                    <Link className="text-xs hover:underline underline-offset-4" href="/privacy">
-                        Privacy
-                    </Link>
-                </nav>
-            </footer>
+            <Footer />
         </div>
     )
 }

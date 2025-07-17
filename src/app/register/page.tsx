@@ -1,12 +1,13 @@
+
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { z } from 'zod'
-import { Button } from "../../components/ui/button"
-import { Input } from "../../components/ui/input"
-import { Label } from "../../components/ui/label"
-import { Alert, AlertDescription } from "../../components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Shield } from 'lucide-react'
 
 const registerSchema = z.object({
@@ -96,18 +97,17 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="flex flex-col min-h-screen">
-            <header className="px-4 lg:px-6 h-14 flex items-center">
-                <Link className="flex items-center justify-center" href="/">
-                    <Shield className="h-6 w-6" />
-                    <span className="ml-2 text-lg font-bold">DermaSense</span>
-                </Link>
-            </header>
-            <main className="flex-1 flex items-center justify-center">
-                <div className="w-full max-w-md space-y-8 px-4 py-8 bg-white shadow-lg rounded-lg">
-                    <div className="space-y-2 text-center">
-                        <h1 className="text-3xl font-bold">Create an Account</h1>
-                        <p className="text-gray-500">Sign up to start using DermaSense</p>
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div className="max-w-4xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 shadow-lg rounded-lg overflow-hidden">
+                <div className="bg-blue-500 p-12 text-white flex flex-col justify-center items-center">
+                    <Shield className="w-24 h-24 mb-4" />
+                    <h1 className="text-4xl font-bold mb-2">Join DermaSense</h1>
+                    <p className="text-lg text-center">Create an account to start analyzing your skin health.</p>
+                </div>
+                <div className="p-8 bg-white">
+                    <div className="space-y-2 text-center mb-8">
+                        <h2 className="text-3xl font-bold">Create Your Account</h2>
+                        <p className="text-gray-500">Get started in just a few clicks.</p>
                     </div>
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="space-y-2">
@@ -179,20 +179,20 @@ export default function RegisterPage() {
                         )}
                         <Button
                             type="submit"
-                            className="w-full"
+                            className="w-full bg-blue-500 hover:bg-blue-600"
                             disabled={isLoading}
                         >
-                            {isLoading ? 'Registering...' : 'Register'}
+                            {isLoading ? 'Registering...' : 'Create Account'}
                         </Button>
                     </form>
-                    <p className="text-center text-sm">
+                    <p className="text-center text-sm mt-6">
                         Already have an account?{' '}
-                        <Link href="/login" className="font-medium text-primary hover:underline">
+                        <Link href="/login" className="font-medium text-blue-500 hover:underline">
                             Login here
                         </Link>
                     </p>
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

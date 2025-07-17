@@ -1,11 +1,12 @@
+
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Button } from "../../components/ui/button"
-import { Input } from "../../components/ui/input"
-import { Label } from "../../components/ui/label"
-import { Alert, AlertDescription } from "../../components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Shield } from 'lucide-react'
 
 export default function LoginPage() {
@@ -39,20 +40,19 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex flex-col min-h-screen">
-            <header className="px-4 lg:px-6 h-14 flex items-center">
-                <Link className="flex items-center justify-center" href="/">
-                    <Shield className="h-6 w-6" />
-                    <span className="ml-2 text-lg font-bold">DermaSense</span>
-                </Link>
-            </header>
-            <main className="flex-1 flex items-center justify-center">
-                <div className="w-full max-w-md space-y-8 px-4 py-8 bg-white shadow-lg rounded-lg">
-                    <div className="space-y-2 text-center">
-                        <h1 className="text-3xl font-bold">Login to DermaSense</h1>
-                        <p className="text-gray-500">Enter your credentials to access your account</p>
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div className="max-w-4xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 shadow-lg rounded-lg overflow-hidden">
+                <div className="bg-blue-500 p-12 text-white flex flex-col justify-center items-center">
+                    <Shield className="w-24 h-24 mb-4" />
+                    <h1 className="text-4xl font-bold mb-2">DermaSense</h1>
+                    <p className="text-lg text-center">Your AI-powered skin health companion.</p>
+                </div>
+                <div className="p-8 bg-white">
+                    <div className="space-y-2 text-center mb-8">
+                        <h2 className="text-3xl font-bold">Welcome Back!</h2>
+                        <p className="text-gray-500">Login to access your dashboard.</p>
                     </div>
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
                             <Input
@@ -62,6 +62,7 @@ export default function LoginPage() {
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
+                                className="w-full"
                             />
                         </div>
                         <div className="space-y-2">
@@ -72,6 +73,7 @@ export default function LoginPage() {
                                 required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
+                                className="w-full"
                             />
                         </div>
                         {error && (
@@ -79,16 +81,16 @@ export default function LoginPage() {
                                 <AlertDescription>{error}</AlertDescription>
                             </Alert>
                         )}
-                        <Button type="submit" className="w-full">Login</Button>
+                        <Button type="submit" className="w-full bg-blue-500 hover:bg-blue-600">Login</Button>
                     </form>
-                    <p className="text-center text-sm">
+                    <p className="text-center text-sm mt-6">
                         Don&apos;t have an account?{' '}
-                        <Link href="/register" className="font-medium text-primary hover:underline">
+                        <Link href="/register" className="font-medium text-blue-500 hover:underline">
                             Register here
                         </Link>
                     </p>
                 </div>
-            </main>
+            </div>
         </div>
     )
 }
