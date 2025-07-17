@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client'
 import Link from 'next/link'
 import { Button } from '../../components/ui/button'
@@ -21,62 +22,13 @@ export default function ChatbotPage() {
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [inputMessage, setInputMessage] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [hasInitialized, setHasInitialized] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    console.log('Current session messages:', currentSession?.messages);
+    console.log('All sessions:', allSessions);
 
-    const scrollToBottom = () => {
+    useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    };
-
-    useEffect(() => {
-        scrollToBottom();
     }, [currentSession?.messages]);
-
-    useEffect(() => {
-        if (currentSession && currentSession.prediction && !hasInitialized && currentSession.messages.length === 0) {
-            const initializeChatbot = async () => {
-                setIsLoading(true);
-                try {
-                    const response = await fetch('/api/chatbot', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            message: `Hello! I just received a skin scan result that shows: "${currentSession.prediction}". Can you help me understand what this means and provide information about this condition?`
-                        }),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error('Failed to initialize chatbot');
-                    }
-
-                    const data = await response.json();
-                    const aiMessage: ChatMessage = {
-                        role: 'assistant',
-                        content: data.response,
-                        timestamp: Date.now()
-                    };
-
-                    addMessage(aiMessage);
-                    setHasInitialized(true);
-
-                } catch (error) {
-                    console.error('Error initializing chatbot:', error);
-                    toast({
-                        title: "Chatbot initialization failed",
-                        description: "Could not load context from your scan. Please try again.",
-                        variant: "destructive",
-                    });
-                } finally {
-                    setIsLoading(false);
-                }
-            };
-            initializeChatbot();
-        } else if (currentSession && currentSession.messages.length > 0) {
-            setHasInitialized(true);
-        }
-    }, [currentSession, hasInitialized, addMessage, toast]);
 
     const handleLogout = async () => {
         try {
@@ -115,46 +67,98 @@ export default function ChatbotPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!inputMessage.trim() || isLoading) return;
-
+    
+        setIsLoading(true);
+    
+        const userMessage: ChatMessage = {
+            role: 'user',
+            content: inputMessage,
+            timestamp: Date.now()
+        };
+    
+        const currentInput = inputMessage;
+        setInputMessage('');
+    
+        let sessionPrediction: string | undefined;
+        let isNewSessionWithPrediction = false;
+        let activeSession = currentSession;
+    
         if (!currentSession) {
-            startNewSession();
-            return;
-        }
-
-        try {
-            setIsLoading(true);
-
-            const userMessage: ChatMessage = {
-                role: 'user',
-                content: inputMessage,
-                timestamp: Date.now()
-            };
+            const predictionFromStorage = sessionStorage.getItem('chatPrediction');
+            if (predictionFromStorage) {
+                sessionPrediction = predictionFromStorage;
+                isNewSessionWithPrediction = true;
+                sessionStorage.removeItem('chatPrediction');
+            }
+            
+            activeSession = startNewSession(sessionPrediction, [userMessage]);
+        } else {
             addMessage(userMessage);
-
-            const currentInput = inputMessage;
-            setInputMessage('');
-
+            activeSession = {
+                ...currentSession,
+                messages: [...currentSession.messages, userMessage],
+                lastUpdated: Date.now()
+            };
+        }
+    
+        try {
+            const historyForAPI = activeSession.messages.map(msg => ({
+                role: msg.role === 'user' ? 'user' : 'assistant',
+                parts: [{ text: msg.content }]
+            }));
+    
+            console.log('Sending history to API:', historyForAPI);
+    
+            if (isNewSessionWithPrediction && sessionPrediction) {
+                const initialAiMessageContent = `Hello! I just received a skin scan result that shows: "${sessionPrediction}". Can you help me understand what this means and provide information about this condition?`;
+                const initialAiResponse = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        message: initialAiMessageContent,
+                        sessionId: activeSession.id,
+                        prediction: sessionPrediction,
+                        history: historyForAPI
+                    }),
+                });
+    
+                if (!initialAiResponse.ok) {
+                    throw new Error('Failed to initialize chatbot with prediction context');
+                }
+                const initialAiData = await initialAiResponse.json();
+                addMessage({
+                    role: 'assistant',
+                    content: initialAiData.response,
+                    timestamp: Date.now()
+                });
+            }
+    
             const response = await fetch('/api/chatbot', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ message: currentInput }),
+                body: JSON.stringify({ 
+                    message: currentInput,
+                    sessionId: activeSession.id,
+                    prediction: activeSession.prediction,
+                    history: historyForAPI
+                }),
             });
-
+    
             if (!response.ok) {
                 throw new Error('Failed to get response');
             }
-
+    
             const data = await response.json();
-
+    
             const aiMessage: ChatMessage = {
                 role: 'assistant',
                 content: data.response,
                 timestamp: Date.now()
             };
             addMessage(aiMessage);
-
+    
         } catch (error) {
             console.error('Chat error:', error);
             const errorMessage: ChatMessage = {
@@ -167,7 +171,7 @@ export default function ChatbotPage() {
                 title: "Chat error",
                 description: "Failed to get a response from the AI assistant.",
                 variant: "destructive",
-            })
+            });
         } finally {
             setIsLoading(false);
         }
@@ -175,12 +179,21 @@ export default function ChatbotPage() {
 
     const handleNewChat = () => {
         startNewSession();
-        setHasInitialized(false);
     };
 
-    const handleClearSession = () => {
+    const handleClearSession = async () => {
+        if (currentSession) {
+            try {
+                await fetch('/api/chatbot', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId: currentSession.id }),
+                });
+            } catch (error) {
+                console.error('Error clearing backend session:', error);
+            }
+        }
         clearCurrentSession();
-        setHasInitialized(false);
     };
 
     if (loading) {
@@ -263,7 +276,7 @@ export default function ChatbotPage() {
                                     onChange={(e) => {
                                         if (e.target.value) {
                                             loadSession(e.target.value);
-                                            setHasInitialized(true);
+                                            
                                         }
                                     }}
                                 >

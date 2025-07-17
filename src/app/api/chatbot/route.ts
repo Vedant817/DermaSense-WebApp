@@ -66,9 +66,11 @@ Remember: You are here to educate and support, not to replace professional medic
             historyMessagesKey: "chat_history",
         });
 
-        if (history && history.length > 0 && sessionId) {
-            const messageHistory = getMessageHistory(sessionId);
-            
+        const actualSessionId = sessionId || 'default';
+
+        // Clear and rebuild history if provided
+        if (history && history.length > 0) {
+            const messageHistory = getMessageHistory(actualSessionId);
             await messageHistory.clear();
             
             for (const historyItem of history) {
@@ -81,8 +83,8 @@ Remember: You are here to educate and support, not to replace professional medic
         }
 
         let contextualMessage = message;
-        if (prediction && sessionId) {
-            const messageHistory = getMessageHistory(sessionId);
+        if (prediction) {
+            const messageHistory = getMessageHistory(actualSessionId);
             const messages = await messageHistory.getMessages();
             
             if (messages.length === 0) {
@@ -92,12 +94,12 @@ Remember: You are here to educate and support, not to replace professional medic
 
         const response = await chainWithHistory.invoke(
             { input: contextualMessage },
-            { configurable: { sessionId: sessionId || 'default' } }
+            { configurable: { sessionId: actualSessionId } }
         );
 
         return NextResponse.json({ 
             response: response.content,
-            sessionId: sessionId || 'default'
+            sessionId: actualSessionId
         });
 
     } catch (error) {

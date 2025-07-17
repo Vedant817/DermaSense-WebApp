@@ -18,7 +18,7 @@ export interface ChatSession {
 interface ChatbotContextType {
     currentSession: ChatSession | null;
     allSessions: ChatSession[];
-    startNewSession: (prediction?: string) => void;
+    startNewSession: (prediction?: string, initialMessages?: ChatMessage[]) => ChatSession;
     addMessage: (message: ChatMessage) => void;
     clearCurrentSession: () => void;
     loadSession: (sessionId: string) => void;
@@ -107,34 +107,52 @@ export const ChatbotProvider: React.FC<ChatbotProviderProps> = ({ children }) =>
         return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     };
 
-    const startNewSession = (prediction?: string) => {
+    const startNewSession = (prediction?: string, initialMessages: ChatMessage[] = []) => {
         const newSession: ChatSession = {
             id: generateSessionId(),
-            messages: [],
+            messages: [...initialMessages],
             prediction,
             createdAt: Date.now(),
             lastUpdated: Date.now(),
         };
 
+        console.log('Starting new session:', newSession);
+
         setCurrentSession(newSession);
-        setAllSessions(prev => [newSession, ...prev]);
+        setAllSessions(prev => {
+            const updated = [newSession, ...prev];
+            console.log('Updated all sessions:', updated);
+            return updated;
+        });
+
+        return newSession;
     };
 
     const addMessage = (message: ChatMessage) => {
-        if (!currentSession) return;
+        console.log('Adding message:', message);
+        
+        setCurrentSession(prevSession => {
+            if (!prevSession) {
+                console.error('No current session when trying to add message:', message);
+                return prevSession;
+            }
 
-        const updatedSession = {
-            ...currentSession,
-            messages: [...currentSession.messages, message],
-            lastUpdated: Date.now(),
-        };
+            const updatedSession = {
+                ...prevSession,
+                messages: [...prevSession.messages, message],
+                lastUpdated: Date.now(),
+            };
 
-        setCurrentSession(updatedSession);
-        setAllSessions(prev => 
-            prev.map(session => 
-                session.id === currentSession.id ? updatedSession : session
-            )
-        );
+            console.log('Updated session with new message:', updatedSession);
+
+            setAllSessions(prevSessions => 
+                prevSessions.map(session => 
+                    session.id === prevSession.id ? updatedSession : session
+                )
+            );
+
+            return updatedSession;
+        });
     };
 
     const clearCurrentSession = () => {
