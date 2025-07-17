@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify
-import tensorflow as tf
+import tflite_runtime.interpreter as tflite
 import numpy as np
 import io
 from PIL import Image
@@ -8,7 +8,7 @@ from PIL import Image
 tflite_model_path = 'model.tflite'
 
 # Load the TFLite model and allocate tensors
-interpreter = tf.lite.Interpreter(model_path=tflite_model_path)
+interpreter = tflite.Interpreter(model_path=tflite_model_path)
 interpreter.allocate_tensors()
 
 # Get input and output tensors
