@@ -1,17 +1,21 @@
 from flask import Flask, request, jsonify
-import tflite_runtime.interpreter as tflite
 import numpy as np
 import io
 from PIL import Image
+import os
+import tflite_runtime.interpreter as tflite
 
-# Path to the TensorFlow Lite model
 tflite_model_path = 'model.tflite'
 
-# Load the TFLite model and allocate tensors
-interpreter = tflite.Interpreter(model_path=tflite_model_path)
-interpreter.allocate_tensors()
+if not os.path.exists(tflite_model_path):
+    raise FileNotFoundError(f"Model file '{tflite_model_path}' not found in current directory: {os.listdir('.')}")
 
-# Get input and output tensors
+try:
+    interpreter = tflite.Interpreter(model_path=tflite_model_path)
+    interpreter.allocate_tensors()
+except Exception as e:
+    raise RuntimeError(f"Failed to load TFLite model: {e}")
+
 input_details = interpreter.get_input_details()
 output_details = interpreter.get_output_details()
 
