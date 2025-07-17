@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react"
 import { ThemeProvider } from "@/components/theme-provider"; // Assuming this path based on shadcn setup
 import { Toaster } from "@/components/ui/toaster";
+import { ChatbotProvider } from "@/contexts/ChatbotContext";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -37,9 +38,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
-          <Analytics />
-          <Toaster />
+          <ChatbotProvider>
+            {children}
+            <Analytics />
+            <Toaster />
+          </ChatbotProvider>
         </ThemeProvider>
       </body>
     </html>
