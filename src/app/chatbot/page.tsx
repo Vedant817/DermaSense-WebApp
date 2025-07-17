@@ -10,6 +10,7 @@ import ReactMarkdown from "react-markdown";
 import { useToast } from '@/hooks/use-toast'
 import { Card, CardContent } from '@/components/ui/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { useChatbot, ChatMessage } from '@/contexts/ChatbotContext'
 
 export default function ChatbotPage() {
@@ -222,7 +223,7 @@ export default function ChatbotPage() {
             </header>
             <main className="flex-1 py-2 px-4 bg-gray-50 flex items-center justify-center">
                 <div className="max-w-4xl w-full mx-auto shadow-lg rounded-lg overflow-hidden bg-white p-8 flex flex-col h-[calc(100vh-5rem)]">
-                    <div className="flex justify-between items-center mb-8">
+                    <div className="flex justify-between items-center mb-8 flex-shrink-0">
                         <div className="space-y-2 text-center flex-1">
                             <h1 className="text-3xl font-bold">
                                 DermaSense AI Assistant
@@ -280,61 +281,65 @@ export default function ChatbotPage() {
                         </div>
                     </div>
 
-                    <Card className="flex-1 flex flex-col">
-                        <CardContent className="flex-1 p-4 overflow-y-auto">
-                            {!currentSession || currentSession.messages.length === 0 ? (
-                                <div className="text-center text-gray-500 mt-20">
-                                    <MessageSquare className="h-16 w-16 mx-auto mb-4 opacity-50" />
-                                    <p className="text-lg mb-2">Welcome to DermaSense AI!</p>
-                                    <p>Start a conversation about skin health, or ask about your recent scan results.</p>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    {currentSession.messages.map((message, index) => (
-                                        <div
-                                            key={index}
-                                            className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} items-start gap-3`}
-                                        >
-                                            {message.role === 'assistant' && (
+                    <Card className="flex-1 flex flex-col min-h-0">
+                        <CardContent className="flex-1 flex flex-col p-0 min-h-0">
+                            <ScrollArea className="flex-1 p-4 min-h-0">
+                                <div className='p-4'>
+                                {!currentSession || currentSession.messages.length === 0 ? (
+                                    <div className="text-center text-gray-500 mt-20">
+                                        <MessageSquare className="h-16 w-16 mx-auto mb-4 opacity-50" />
+                                        <p className="text-lg mb-2">Welcome to DermaSense AI!</p>
+                                        <p>Start a conversation about skin health, or ask about your recent scan results.</p>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {currentSession.messages.map((message, index) => (
+                                            <div
+                                                key={index}
+                                                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} items-start gap-3`}
+                                            >
+                                                {message.role === 'assistant' && (
+                                                    <Avatar>
+                                                        <AvatarImage src="/placeholder-avatar.jpg" alt="AI Avatar" />
+                                                        <AvatarFallback className="bg-blue-500 text-white">DS</AvatarFallback>
+                                                    </Avatar>
+                                                )}
+                                                <div
+                                                    className={`max-w-[70%] rounded-lg p-3 ${message.role === 'user'
+                                                        ? 'bg-blue-500 text-white'
+                                                        : 'bg-gray-100 text-gray-900'
+                                                        }`}
+                                                >
+                                                    <ReactMarkdown className="prose prose-sm max-w-none">
+                                                        {message.content}
+                                                    </ReactMarkdown>
+                                                </div>
+                                                {message.role === 'user' && (
+                                                    <Avatar>
+                                                        <AvatarFallback>{user.name ? user.name.charAt(0) : 'U'}</AvatarFallback>
+                                                    </Avatar>
+                                                )}
+                                            </div>
+                                        ))}
+                                        {isLoading && (
+                                            <div className="flex justify-start items-start gap-3">
                                                 <Avatar>
-                                                    <AvatarImage src="/placeholder-avatar.jpg" alt="AI Avatar" />
                                                     <AvatarFallback className="bg-blue-500 text-white">DS</AvatarFallback>
                                                 </Avatar>
-                                            )}
-                                            <div
-                                                className={`max-w-[70%] rounded-lg p-3 ${message.role === 'user'
-                                                    ? 'bg-blue-500 text-white'
-                                                    : 'bg-gray-100 text-gray-900'
-                                                    }`}
-                                            >
-                                                <ReactMarkdown className="prose prose-sm max-w-none">
-                                                    {message.content}
-                                                </ReactMarkdown>
-                                            </div>
-                                            {message.role === 'user' && (
-                                                <Avatar>
-                                                    <AvatarFallback>{user.name ? user.name.charAt(0) : 'U'}</AvatarFallback>
-                                                </Avatar>
-                                            )}
-                                        </div>
-                                    ))}
-                                    {isLoading && (
-                                        <div className="flex justify-start items-start gap-3">
-                                            <Avatar>
-                                                <AvatarFallback className="bg-blue-500 text-white">DS</AvatarFallback>
-                                            </Avatar>
-                                            <div className="bg-gray-100 text-gray-900 rounded-lg p-3">
-                                                <div className="flex space-x-1">
-                                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                                                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                                                <div className="bg-gray-100 text-gray-900 rounded-lg p-3">
+                                                    <div className="flex space-x-1">
+                                                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                                                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    )}
-                                    <div ref={messagesEndRef} />
+                                        )}
+                                        <div ref={messagesEndRef} />
+                                    </div>
+                                )}
                                 </div>
-                            )}
+                            </ScrollArea>
                         </CardContent>
                         <div className="p-4 border-t">
                             <form onSubmit={handleSubmit} className="flex gap-2">
