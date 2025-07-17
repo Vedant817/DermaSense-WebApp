@@ -1,6 +1,3 @@
-
-import Link from "next/link"
-import { Shield } from 'lucide-react'
 import Header from "@/components/landing/Header"
 import Footer from "@/components/landing/Footer"
 
@@ -15,7 +12,7 @@ export default function TermsOfService() {
                         <div className="space-y-6 text-lg text-gray-700">
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
-                                <p>By accessing or using the DermaSense application ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not use the Service.</p>
+                                <p>By accessing or using the DermaSense application (&quot;Service&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, you may not use the Service.</p>
                             </section>
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">2. Description of Service</h2>
@@ -31,7 +28,7 @@ export default function TermsOfService() {
                             </section>
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">5. Disclaimer of Warranties</h2>
-                                <p>The Service is provided "as is" and "as available" without any warranties of any kind, express or implied. We do not warrant that the Service will be accurate, reliable, or free from errors. The AI-powered predictions are not a medical diagnosis.</p>
+                                <p>The Service is provided &quot;as is&quot; and &quot;as available&quot; without any warranties of any kind, express or implied. We do not warrant that the Service will be accurate, reliable, or free from errors. The AI-powered predictions are not a medical diagnosis.</p>
                             </section>
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">6. Limitation of Liability</h2>

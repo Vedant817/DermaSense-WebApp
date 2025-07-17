@@ -1,5 +1,3 @@
-
-
 const Testimonials = () => {
   const testimonials = [
     {
@@ -7,7 +5,7 @@ const Testimonials = () => {
       author: '- Sarah J.',
     },
     {
-      quote: 'As someone with a family history of skin cancer, this tool is a game-changer. It\'s so easy to use and the results are easy to understand.',
+      quote: 'As someone with a family history of skin cancer, this tool is a game-changer. It&apos;s so easy to use and the results are easy to understand.',
       author: '- Mark T.',
     },
     {
@@ -25,7 +23,7 @@ const Testimonials = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-gray-50 p-8 rounded-lg shadow-md">
-              <p className="text-gray-600 italic mb-4">\"{testimonial.quote}\"</p>
+              <p className="text-gray-600 italic mb-4">&quot;{testimonial.quote}&quot;</p>
               <p className="text-gray-800 font-bold">{testimonial.author}</p>
             </div>
           ))}
@@ -36,4 +34,3 @@ const Testimonials = () => {
 };
 
 export default Testimonials;
-

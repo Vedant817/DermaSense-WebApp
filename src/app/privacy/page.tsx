@@ -1,6 +1,3 @@
-
-import Link from "next/link"
-import { Shield } from 'lucide-react'
 import Header from "@/components/landing/Header"
 import Footer from "@/components/landing/Footer"
 
@@ -19,7 +16,7 @@ export default function PrivacyPolicy() {
                             </section>
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">2. How We Use Your Information</h2>
-                                <p>Your information is used to provide, maintain, and improve our services. This includes using your uploaded images to provide skin condition predictions and using chat logs to enhance our chatbot's performance. We are committed to using your data responsibly and ethically.</p>
+                                <p>Your information is used to provide, maintain, and improve our services. This includes using your uploaded images to provide skin condition predictions and using chat logs to enhance our chatbot&apos;s performance. We are committed to using your data responsibly and ethically.</p>
                             </section>
                             <section>
                                 <h2 className="text-2xl font-bold mb-4">3. Data Storage and Security</h2>
