@@ -14,7 +14,9 @@ export function middleware(request: NextRequest) {
     }
 
     // Prevent authenticated users from accessing login page
-    if (request.nextUrl.pathname.startsWith('/login') && authToken) {
+    if ((request.nextUrl.pathname === '/' ||
+        request.nextUrl.pathname.startsWith('/login') ||
+        request.nextUrl.pathname.startsWith('/register')) && authToken) {
         return NextResponse.redirect(new URL('/dashboard', request.url))
     }
 
@@ -22,5 +24,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*', '/chatbot/:path*', '/login']
+    matcher: ['/', '/dashboard/:path*', '/chatbot/:path*', '/login', '/register']
 }
