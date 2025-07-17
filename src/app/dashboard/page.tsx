@@ -10,9 +10,11 @@ import { Shield, XCircle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useToast } from '@/hooks/use-toast'
+import { useChatbot } from '@/contexts/ChatbotContext'
 
 export default function DashboardPage() {
     const { user, loading } = useUser()
+    const { startNewSession } = useChatbot()
     const [selectedImage, setSelectedImage] = useState<File | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(null)
     const [response, setResponse] = useState<string | null>(null)
@@ -206,11 +208,15 @@ export default function DashboardPage() {
                                 <CardContent className="flex flex-col gap-4">
                                     <p>{response}</p>
                                     {predictionForChat && (
-                                        <Link href={{ pathname: '/chatbot', query: { prediction: predictionForChat } }}>
-                                            <Button className="w-full bg-blue-500 hover:bg-blue-600">
-                                                Learn More & Chat
-                                            </Button>
-                                        </Link>
+                                        <Button
+                                            className="w-full bg-blue-500 hover:bg-blue-600"
+                                            onClick={() => {
+                                                startNewSession(predictionForChat);
+                                                router.push('/chatbot');
+                                            }}
+                                        >
+                                            Learn More & Chat
+                                        </Button>
                                     )}
                                 </CardContent>
                             </Card>
